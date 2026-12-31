@@ -20,12 +20,12 @@ p{margin:6px 0 20px;text-shadow:0 1px 6px #000}
 <body>
 <canvas id="c" tabindex="-1"></canvas>
 <div id="load"><h1>Element Keep</h1><p>เรียกฮีโร่ รับมือฝูงผีไทย<br><small>Call heroes, hold off the Thai ghosts</small></p><div id="bar"><div id="fill"></div></div><div id="msg">กำลังโหลด</div></div>
-<script src="TemplateData/net.js?v=3d28d83d" defer></script>
-<script src="Build/Web.loader.js?v=3d28d83d"></script>
+<script src="TemplateData/net.js?v=e7849e12" defer></script>
+<script src="Build/Web.loader.js?v=e7849e12"></script>
 <script>
 {
 const $=i=>document.getElementById(i), msg=$('msg'), touch=matchMedia('(pointer:coarse)').matches;
-const conf={dataUrl:'Build/Web.data.unityweb',frameworkUrl:'Build/Web.framework.js.unityweb?v=3d28d83d',codeUrl:'Build/Web.wasm.unityweb?v=3d28d83d',streamingAssetsUrl:'StreamingAssets',companyName:'ElementKeep',productName:'Element Keep',productVersion:"1.0",
+const conf={dataUrl:'Build/Web.data.unityweb',frameworkUrl:'Build/Web.framework.js.unityweb?v=e7849e12',codeUrl:'Build/Web.wasm.unityweb?v=e7849e12',streamingAssetsUrl:'StreamingAssets',companyName:'ElementKeep',productName:'Element Keep',productVersion:"1.0",
  devicePixelRatio:Math.min(devicePixelRatio||1,1.5),showBanner:(t,k)=>{if(k==='error')msg.textContent='เปิดเกมไม่ได้ · Could not start: '+t}};
 if(touch)msg.textContent='เกมนี้ต้องใช้เมาส์และคีย์บอร์ด เปิดในคอมจะเล่นได้ครบ · Please play on a computer with a mouse and keyboard';
 // ปุ่มที่เกมใช้ ไม่ให้เบราว์เซอร์เลื่อนหน้า
@@ -33,7 +33,7 @@ addEventListener('keydown',e=>{if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowR
 $('c').addEventListener('contextmenu',e=>e.preventDefault());
 // ไฟล์ข้อมูลแบ่งเป็นชิ้น เพราะ GitHub รับไฟล์ใหญ่ไม่ได้
 const total=92615631; let got=0;
-const part=async i=>{const r=await fetch('Build/data.part'+i+'?v=3d28d83d'); if(!r.ok)throw new Error('โหลดไฟล์ที่ '+(i+1)+' ไม่ได้'); const rd=r.body.getReader(), out=[]; for(;;){const {done,value}=await rd.read(); if(done)return new Blob(out); out.push(value); got+=value.length; $('fill').style.width=got/total*80+'%'; if(!touch)msg.textContent='กำลังโหลด '+Math.round(got/total*80)+'%'}};
+const part=async i=>{const r=await fetch('Build/data.part'+i+'?v=e7849e12'); if(!r.ok)throw new Error('โหลดไฟล์ที่ '+(i+1)+' ไม่ได้'); const rd=r.body.getReader(), out=[]; for(;;){const {done,value}=await rd.read(); if(done)return new Blob(out); out.push(value); got+=value.length; $('fill').style.width=got/total*80+'%'; if(!touch)msg.textContent='กำลังโหลด '+Math.round(got/total*80)+'%'}};
 Promise.all([0, 1, 2, 3, 4].map(part)).then(b=>{conf.dataUrl=URL.createObjectURL(new Blob(b)); return createUnityInstance($('c'),conf,p=>{$('fill').style.width=80+p*20+'%';if(!touch)msg.textContent='กำลังเปิดศาล อีกแป๊บเดียว'})})
  .then(u=>{window.game=u;$('load').classList.add('off');$('c').focus()}).catch(e=>{msg.textContent='เปิดเกมไม่ได้ · Could not start: '+e});
 }
